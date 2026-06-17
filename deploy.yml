@@ -1,0 +1,13 @@
+- name: Deploy Artifact
+  hosts: web
+
+  tasks:
+    - name: Create deployment directory
+      file:
+        path: /tmp/deploy
+        state: directory
+
+    - name: Copy artifact
+      copy:
+        src: target/MyApp-1.0-SNAPSHOT.jar
+        dest: /tmp/deploy/
